@@ -946,3 +946,103 @@ to increase the number of tools in the project.
 - Test functionality before adding complexity.
 - Maintain version-controlled source code.
 - Prioritize reliability, maintainability, and clarity.
+## 28. Historical Data Management Strategy
+
+DeliveryIQ will preserve historical information using
+multiple techniques based on business and analytical
+requirements.
+
+### Transactional Snapshots
+
+Preserve business values at the time of a transaction.
+
+Examples:
+
+- Item purchase price.
+- Restaurant commission rate.
+- Delivery fees.
+- Service fees.
+- Tax amounts.
+- Discount amounts.
+- Delivery address information.
+
+Historical transaction values must not change when
+current operational information changes.
+
+### Operational History Tables
+
+Preserve important business changes and events.
+
+Examples:
+
+- Menu item price changes.
+- Restaurant profile changes.
+- Restaurant commission rate changes.
+- Order status changes.
+- Delivery status changes.
+- Support ticket status changes.
+- Registration approval decisions.
+
+Historical records will include effective timestamps
+and responsible actors where applicable.
+
+Current-state updates and their required history
+records must maintain transactional consistency.
+
+### Slowly Changing Dimension Type 1
+
+Overwrite analytical dimension attributes when
+historical versions are not required.
+
+Examples:
+
+- Spelling corrections.
+- Non-historical data corrections.
+
+### Slowly Changing Dimension Type 2
+
+Preserve historical versions of analytical dimensions.
+
+Examples:
+
+- Restaurant name changes.
+- Restaurant location changes.
+- Restaurant cuisine changes.
+- Other analytically significant attribute changes.
+
+Historical dimension records will include:
+
+- Surrogate key.
+- Business key.
+- Effective start timestamp.
+- Effective end timestamp.
+- Current record indicator.
+
+Fact records must reference the appropriate historical
+dimension version.
+
+### Change Tracking and Extraction
+
+The initial implementation will use:
+
+- Application-level change tracking.
+- Selective PostgreSQL triggers.
+- Operational history tables.
+- Timestamp-based incremental ingestion.
+- dbt historical transformation models.
+
+Important changes must be captured before extraction
+to prevent information loss between pipeline runs.
+
+Change Data Capture and event streaming may be
+introduced in future versions.
+
+### Design Principles
+
+- Preserve historical financial accuracy.
+- Avoid unnecessary historical duplication.
+- Maintain transactional consistency.
+- Protect sensitive information.
+- Support historically accurate analytics.
+- Select historical tracking methods based on
+  business requirements.
