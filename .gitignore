@@ -1,0 +1,35 @@
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python generated files
+__pycache__/
+*.pyc
+
+# Testing cache
+.pytest_cache/
+
+# macOS system files
+.DS_Store
+
+# Application and pipeline logs
+*.log
+logs/
+
+# Generated datasets
+data/raw/
+data/processed/
+
+# dbt generated files
+warehouse/target/
+warehouse/dbt_packages/
+
+# Airflow generated files
+airflow/logs/
+airflow/airflow.db
+airflow/airflow.cfg
